@@ -3879,6 +3879,14 @@ paths:
       summary: DashboardInfo
       tags:
       - admin
+  /answer/admin/api/data/reports/hot:
+    get:
+      responses: {}
+      summary: Get top hot questions
+  /answer/admin/api/data/reports/top-users:
+    get:
+      responses: {}
+      summary: Get top users by activity
   /answer/admin/api/delete/permanently:
     delete:
       consumes:

@@ -1,6 +1,7 @@
 package controller
 
 import (
+	"fmt"
 	"github.com/apache/answer/internal/base/handler"
 	"github.com/apache/answer/internal/service/service_reports" // Use the full path
 	"github.com/gin-gonic/gin"
@@ -39,3 +40,27 @@ func (ac *AdminReportController) GetReportStats(c *gin.Context) {
     })
 }
 
+// GetHotQuestions godoc
+// @Summary Get top hot questions
+// @Router /answer/admin/api/data/reports/hot [get]
+func (ac *AdminReportController) GetHotQuestions(ctx *gin.Context) {
+    resp, err := ac.adminReportService.GetTopHotQuestions(ctx)
+    if err != nil {
+        handler.HandleResponse(ctx, err, nil)
+        return
+    }
+    handler.HandleResponse(ctx, nil, resp)
+}
+
+// GetTopUsers godoc
+// @Summary Get top users by activity
+// @Router /answer/admin/api/data/reports/top-users [get]
+func (ac *AdminReportController) GetTopUsers(ctx *gin.Context) {
+    fmt.Println("!!! API CALLED: GetTopUsers !!!") // This should show up in your 'answer run' terminal
+    resp, err := ac.adminReportService.GetTopUsers(ctx)
+    if err != nil {
+        handler.HandleResponse(ctx, err, nil)
+        return
+    }
+    handler.HandleResponse(ctx, nil, resp)
+}       

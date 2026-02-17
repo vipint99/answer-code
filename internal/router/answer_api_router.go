@@ -407,8 +407,15 @@ func (a *AnswerAPIRouter) RegisterAnswerAdminAPIRouter(r *gin.RouterGroup) {
 
 	// dashboard
 	r.GET("/dashboard", a.dashboardController.DashboardInfo)
-    //my Reports
-	r.GET("/data/reports", a.adminReportController.GetReportStats)
+	//my Reports
+	// r.GET("/data/reports", a.adminReportController.GetReportStats)
+	// internal/router/admin_router.go
+	adminReport := r.Group("/data/reports")
+	{
+		adminReport.GET("", a.adminReportController.GetReportStats)
+		adminReport.GET("/hot", a.adminReportController.GetHotQuestions) // Add this
+		adminReport.GET("/top-users", a.adminReportController.GetTopUsers) // Add this
+	}
 	// roles
 	r.GET("/roles", a.roleController.GetRoleList)
 

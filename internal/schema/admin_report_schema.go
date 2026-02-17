@@ -5,3 +5,28 @@ type GetAdminReportRes struct {
 	UserCount     int64 `json:"user_count"`
 	AnswerCount   int64 `json:"answer_count"`
 }
+
+type HotQuestionItem struct {
+	Title       string `json:"title" xorm:"title"`
+	ViewCount   int    `json:"view_count" xorm:"view_count"`
+	AnswerCount int    `json:"answer_count" xorm:"answer_count"`
+	VoteCount   int    `json:"vote_count" xorm:"vote_count"`
+	HotScore    int    `json:"hot_score" xorm:"hot_score"`
+}
+
+type GetHotQuestionsRes struct {
+	List []HotQuestionItem `json:"list"`
+}
+
+type TopUserItem struct {
+	Username  string `json:"username" xorm:"name"`
+	Daily int   `json:"daily" xorm:"daily"`
+	Weekly int   `json:"weekly" xorm:"weekly"`
+	Monthly int   `json:"monthly" xorm:"monthly"`
+	Total int   `json:"total" xorm:"total"`
+}
+
+type GetTopUsersRes struct {
+	List []TopUserItem `json:"list"`
+}	
+

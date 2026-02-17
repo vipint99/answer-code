@@ -1802,6 +1802,7 @@ ui:
     desc: "We are under maintenance, we'll be back soon."
   nav_menus:
     dashboard: Dashboard
+    customReports: Custom Reports
     contents: Contents
     questions: Questions
     answers: Answers

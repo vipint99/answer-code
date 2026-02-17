@@ -723,6 +723,18 @@ const docTemplate = `{
                 }
             }
         },
+        "/answer/admin/api/data/reports/hot": {
+            "get": {
+                "summary": "Get top hot questions",
+                "responses": {}
+            }
+        },
+        "/answer/admin/api/data/reports/top-users": {
+            "get": {
+                "summary": "Get top users by activity",
+                "responses": {}
+            }
+        },
         "/answer/admin/api/delete/permanently": {
             "delete": {
                 "security": [
