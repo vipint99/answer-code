@@ -358,6 +358,10 @@ const routes: RouteNode[] = [
             page: 'pages/Admin/Dashboard',
           },
           {
+            path: 'my_reports',
+            page: 'pages/Admin/MyReports',
+          },
+          {
             path: 'qa/questions',
             page: 'pages/Admin/Questions',
           },

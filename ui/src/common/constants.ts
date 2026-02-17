@@ -95,6 +95,12 @@ export const ADMIN_NAV_MENUS = [
     children: [],
   },
   {
+    name: 'reports', // This will look for 'admin.nav.reports' in i18n files
+    icon: 'graph-up', // Using a standard Bootstrap Icon name
+    path: 'my_reports', // The URL the button will point to
+    children: [],
+  },
+  {
     name: 'contents',
     icon: 'file-earmark-text-fill',
     children: [

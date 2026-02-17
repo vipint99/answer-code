@@ -62,6 +62,8 @@ type AnswerAPIRouter struct {
 	aiConversationController      *controller.AIConversationController
 	aiConversationAdminController *controller_admin.AIConversationAdminController
 	mcpController                 *controller.MCPController
+	adminReportController         *controller.AdminReportController // Add this line
+
 }
 
 func NewAnswerAPIRouter(
@@ -100,6 +102,8 @@ func NewAnswerAPIRouter(
 	aiConversationController *controller.AIConversationController,
 	aiConversationAdminController *controller_admin.AIConversationAdminController,
 	mcpController *controller.MCPController,
+	adminReportController *controller.AdminReportController, // Add this line
+
 ) *AnswerAPIRouter {
 	return &AnswerAPIRouter{
 		langController:                langController,
@@ -137,6 +141,7 @@ func NewAnswerAPIRouter(
 		aiConversationController:      aiConversationController,
 		aiConversationAdminController: aiConversationAdminController,
 		mcpController:                 mcpController,
+		adminReportController:         adminReportController, // Add this
 	}
 }
 
@@ -402,7 +407,8 @@ func (a *AnswerAPIRouter) RegisterAnswerAdminAPIRouter(r *gin.RouterGroup) {
 
 	// dashboard
 	r.GET("/dashboard", a.dashboardController.DashboardInfo)
-
+    //my Reports
+	r.GET("/data/reports", a.adminReportController.GetReportStats)
 	// roles
 	r.GET("/roles", a.roleController.GetRoleList)
 
