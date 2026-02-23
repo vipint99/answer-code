@@ -4,8 +4,8 @@ server:
     addr: 0.0.0.0:80
 data:
   database:
-    driver: sqlite3
-    connection: ./data/answer.db
+    driver: postgres
+    connection: host=localhost port=5432 user=kc-user password=kc-user123 dbname=answer2 sslmode=disable
   cache:
     file_path: data/cache/cache.db
 i18n:

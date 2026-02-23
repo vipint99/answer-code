@@ -72,3 +72,13 @@ type GetConfigResp struct {
 	// the config value, custom data structures and types
 	Value string `json:"value"`
 }
+
+type CustomQueries struct {
+    Statistics string `json:"statistics" yaml:"statistics"`
+    HotQuestions string `json:"hot_questions" yaml:"hot_questions"`
+    TopUsers     string `json:"top_users" yaml:"top_users"`
+	TopResponders string `json:"top_responders" yaml:"top_responders"`
+	TopUsersAccepted string `json:"top_users_accepted" yaml:"top_users_accepted"`
+	TopTags string `json:"top_tags" yaml:"top_tags"`	
+
+}

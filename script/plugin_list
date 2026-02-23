@@ -2,3 +2,7 @@ github.com/apache/answer-plugins/connector-basic@latest
 github.com/apache/answer-plugins/reviewer-basic@latest
 github.com/apache/answer-plugins/captcha-basic@latest
 github.com/apache/answer-plugins/quick-links@latest
+github.com/apache/answer-plugins/storage-s3@latest
+github.com/apache/answer-plugins/search-elasticsearch@latest
+github.com/apache/answer-plugins/connector-google@latest
+github.com/apache/answer-plugins/cache-redis@latest

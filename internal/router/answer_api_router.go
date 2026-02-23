@@ -415,6 +415,9 @@ func (a *AnswerAPIRouter) RegisterAnswerAdminAPIRouter(r *gin.RouterGroup) {
 		adminReport.GET("", a.adminReportController.GetReportStats)
 		adminReport.GET("/hot", a.adminReportController.GetHotQuestions) // Add this
 		adminReport.GET("/top-users", a.adminReportController.GetTopUsers) // Add this
+		adminReport.GET("/top-responders", a.adminReportController.GetTopResponder) // Add this
+		adminReport.GET("/top-users-accepted", a.adminReportController.GetTopUsersAccepted) // Add this
+		adminReport.GET("/top-tags", a.adminReportController.GetTopTags) // Add this
 	}
 	// roles
 	r.GET("/roles", a.roleController.GetRoleList)

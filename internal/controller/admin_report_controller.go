@@ -64,3 +64,33 @@ func (ac *AdminReportController) GetTopUsers(ctx *gin.Context) {
     }
     handler.HandleResponse(ctx, nil, resp)
 }       
+
+func (ac *AdminReportController) GetTopResponder(ctx *gin.Context) {
+    fmt.Println("!!! API CALLED: GetTopResponder !!!") // This should show up in your 'answer run' terminal
+    resp, err := ac.adminReportService.GetTopResponder(ctx)
+    if err != nil {
+        handler.HandleResponse(ctx, err, nil)
+        return
+    }
+    handler.HandleResponse(ctx, nil, resp)
+}
+
+func (ac *AdminReportController) GetTopUsersAccepted(ctx *gin.Context) {
+    fmt.Println("!!! API CALLED: GetTopUsersAccepted !!!") // This should show up in your 'answer run' terminal
+    resp, err := ac.adminReportService.GetTopUsersAccepted(ctx)
+    if err != nil {
+        handler.HandleResponse(ctx, err, nil)
+        return
+    }
+    handler.HandleResponse(ctx, nil, resp)
+}
+
+func (ac *AdminReportController) GetTopTags(ctx *gin.Context) {
+    fmt.Println("!!! API CALLED: GetTopTags !!!") // This should show up in your 'answer run' terminal
+    resp, err := ac.adminReportService.GetTopTags(ctx)
+    if err != nil {
+        handler.HandleResponse(ctx, err, nil)
+        return
+    }
+    handler.HandleResponse(ctx, nil, resp)
+}   

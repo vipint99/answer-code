@@ -37,3 +37,36 @@ export const useTopUsers = () => {
     error,
   };
 };
+
+export const useTopResponders = () => {
+  const apiUrl = '/answer/admin/api/data/reports/top-responders';
+  const { data, error } = useSWR<any, Error>(apiUrl, (url) => request.get(url));
+
+  return {
+    data: data?.list || [],
+    isLoading: !data && !error,
+    error,
+  };
+};
+
+export const useTopUsersAccepted = () => {
+  const apiUrl = '/answer/admin/api/data/reports/top-users-accepted';
+  const { data, error } = useSWR<any, Error>(apiUrl, (url) => request.get(url));
+
+  return {
+    data: data?.list || [],
+    isLoading: !data && !error,
+    error,
+  };
+};
+
+export const useTopTags = () => {
+  const apiUrl = '/answer/admin/api/data/reports/top-tags';
+  const { data, error } = useSWR<any, Error>(apiUrl, (url) => request.get(url));
+
+  return {
+    data: data?.list || [],
+    isLoading: !data && !error,
+    error,
+  };
+};
