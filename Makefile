@@ -8,6 +8,7 @@ DOCKER_CMD=docker
 GO_ENV=CGO_ENABLED=0 GO111MODULE=on
 Revision=$(shell git rev-parse --short HEAD 2>/dev/null || echo "")
 GO_FLAGS=-ldflags="-X github.com/apache/answer/cmd.Version=$(VERSION) -X 'github.com/apache/answer/cmd.Revision=$(Revision)' -X 'github.com/apache/answer/cmd.Time=`date +%s`' -extldflags -static"
+GO_FLAGS := $(GO_FLAGS) -mod=vendor
 GO=$(GO_ENV) "$(shell which go)"
 
 GOLANGCI_VERSION ?= v2.6.2
@@ -19,7 +20,7 @@ $(GOLANGCI):
 	curl -sSfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_VERSION)/install.sh | sh -s -- -b $(TOOLS_BIN) $(GOLANGCI_VERSION)
 	mv $(TOOLS_BIN)/golangci-lint $(TOOLS_BIN)/golangci-lint-$(GOLANGCI_VERSION)
 
-build: generate
+build: generate sync
 	@$(GO) build $(GO_FLAGS) -o $(BIN) $(DIR_SRC)
 
 # https://dev.to/thewraven/universal-macos-binaries-with-go-1-16-3mm3
@@ -36,8 +37,13 @@ generate:
 	@$(GO) install github.com/swaggo/swag/cmd/swag@v1.16.3
 	@$(GO) install github.com/google/wire/cmd/wire@v0.5.0
 	@$(GO) install go.uber.org/mock/mockgen@v0.6.0
-	@$(GO) generate ./...
+	@$(GO) generate -mod=mod ./...
+
+
+# 2. Create a specific sync target to call after generate
+sync:
 	@$(GO) mod tidy
+	@$(GO) mod vendor
 
 check:
 	@mockgen -version

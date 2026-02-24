@@ -22,6 +22,10 @@
 package main
 
 import (
+	_ "github.com/apache/answer-plugins/connector-basic"
+	_ "github.com/apache/answer-plugins/connector-google"
+	_ "github.com/apache/answer-plugins/search-elasticsearch"
+	_ "github.com/apache/answer-plugins/storage-s3"
 	answercmd "github.com/apache/answer/cmd"
 )
 

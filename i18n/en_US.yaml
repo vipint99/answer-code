@@ -2483,4 +2483,196 @@ ui:
     copied: Copied
     external_content_warning: External images/media are not displayed.
 
-
+plugin:
+    basic_connector:
+        backend:
+            config:
+                authorize_url:
+                    description:
+                        other: Authorize URL of your application
+                    title:
+                        other: Authorize URL
+                check_email_verified:
+                    label:
+                        other: The OAuth2 site has verified the email
+                    title:
+                        other: Check Email Verified
+                client_id:
+                    description:
+                        other: Client ID of your application
+                    title:
+                        other: ClientID
+                client_secret:
+                    description:
+                        other: Client secret of your application
+                    title:
+                        other: ClientSecret
+                email_verified_json_path:
+                    description:
+                        other: 'Path in the OAuth2 User JSON to the email verified. eg: user.email_verified'
+                    title:
+                        other: Email Verified JSON Path
+                logo_svg:
+                    description:
+                        other: SVG of your application logo which format is base64
+                    title:
+                        other: Logo SVG
+                name:
+                    description:
+                        other: Name of your connector which will be shown in the login page
+                    title:
+                        other: Name
+                scope:
+                    description:
+                        other: OAuth Scope of your application. Multiple scopes separated by `,` e.g. user.email,user.age
+                    title:
+                        other: Scope
+                token_url:
+                    description:
+                        other: Token URL of your application
+                    title:
+                        other: Token URL
+                user_avatar_json_path:
+                    description:
+                        other: 'Path in the OAuth2 User JSON to the user avatar. eg: user.avatar_url'
+                    title:
+                        other: User Avatar JSON Path
+                user_display_name_json_path:
+                    description:
+                        other: 'Path in the OAuth2 User JSON to the user display name. eg: user.name'
+                    title:
+                        other: User Display Name JSON Path
+                user_email_json_path:
+                    description:
+                        other: 'Path in the OAuth2 User JSON to the user email. eg: user.email'
+                    title:
+                        other: User Email JSON Path
+                user_id_json_path:
+                    description:
+                        other: 'Path in the OAuth2 User JSON to the user id. eg: user.id'
+                    title:
+                        other: User ID JSON Path
+                user_json_url:
+                    description:
+                        other: Get user info from this URL
+                    title:
+                        other: User JSON URL
+                user_username_json_path:
+                    description:
+                        other: 'Path in the OAuth2 User JSON to the user username. eg: user.login'
+                    title:
+                        other: User Username JSON Path
+            info:
+                description:
+                    other: Generic OAuth2 Plugin
+                name:
+                    other: OAuth2 Basic
+            name:
+                other: basic
+    google_connector:
+        backend:
+            config:
+                client_id:
+                    description:
+                        other: Client ID of your Google application
+                    title:
+                        other: ClientID
+                client_secret:
+                    description:
+                        other: Client secret of your Google application
+                    title:
+                        other: ClientSecret
+            info:
+                description:
+                    other: Connect to Google for third-party login
+                name:
+                    other: Google Connector
+            name:
+                other: Google
+    es_search:
+        backend:
+            config:
+                endpoints:
+                    description:
+                        other: Elasticsearch connection address, such as http://127.0.0.1:9200 or multiple addresses separated by ','
+                    title:
+                        other: Endpoints
+                password:
+                    description:
+                        other: Elasticsearch password
+                    title:
+                        other: Password
+                username:
+                    description:
+                        other: Elasticsearch username
+                    title:
+                        other: Username
+            info:
+                description:
+                    other: Use Elasticsearch as search engine
+                name:
+                    other: Elasticsearch Engine
+    s3_storage:
+        backend:
+            config:
+                access_key_id:
+                    description:
+                        other: AccessKeyID of the S3 storage
+                    title:
+                        other: AccessKeyID
+                access_key_secret:
+                    description:
+                        other: AccessKeySecret of S3 storage
+                    title:
+                        other: AccessKeySecret
+                access_token:
+                    description:
+                        other: AccessToken of S3 storage
+                    title:
+                        other: AccessToken
+                bucket_name:
+                    description:
+                        other: Bucket name of S3 storage
+                    title:
+                        other: Bucket name
+                disable_ssl:
+                    description:
+                        other: We recommend that you use SSL to access S3 storage. If you want to disable SSL, please check this option.
+                    title:
+                        other: Disable SSL
+                endpoint:
+                    description:
+                        other: Endpoint of S3 storage
+                    title:
+                        other: Endpoint
+                object_key_prefix:
+                    description:
+                        other: prefix of the object key like 'answer/data/' that ending with '/'
+                    title:
+                        other: Object Key prefix
+                region:
+                    description:
+                        other: Region of S3 storage
+                    title:
+                        other: Region
+                visit_url_prefix:
+                    description:
+                        other: prefix of the final access address of the uploaded file, ending with '/' https://example.com/xxx/
+                    title:
+                        other: Access URL prefix
+            err:
+                file_not_found:
+                    other: File not found.
+                mis_storage_config:
+                    other: Wrong storage configuration causes upload failure.
+                over_file_size_limit:
+                    other: File size limit exceeded.
+                unsupported_file_type:
+                    other: Unsupported file type.
+                upload_file_failed:
+                    other: Failed to upload a file.
+            info:
+                description:
+                    other: Upload files to S3 storage
+                name:
+                    other: S3 storage

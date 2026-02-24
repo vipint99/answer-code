@@ -2,7 +2,7 @@ package my_reports
 
 import (
 	"context"
-    "fmt"
+	"fmt"
 
 	"github.com/apache/answer/internal/base/data"
 	"github.com/apache/answer/internal/base/reason"
@@ -81,42 +81,27 @@ func (ar *AdminReportRepo) GetTopUsers(ctx context.Context) (res []schema.TopUse
 	// Prefix with schema.
 	res = make([]schema.TopUserItem, 0)
 
-	// sql := `
-    //     SELECT
-    //         u.display_name AS "Name",
-    //         COUNT(q.id) FILTER (WHERE q.created_at >= NOW() - INTERVAL '1 day') AS "Daily",
-    //         COUNT(q.id) FILTER (WHERE q.created_at >= NOW() - INTERVAL '7 days') AS "Weekly",
-    //         COUNT(q.id) FILTER (WHERE q.created_at >= NOW() - INTERVAL '30 days') AS "Monthly",
-    //         COUNT(q.id) AS "Total (Till Now)"
-    //     FROM "user" u
-    //     JOIN question q ON u.id = q.user_id
-    //     GROUP BY u.id, u.display_name
-    //     ORDER BY "Monthly" DESC
-    //     LIMIT 20;
-   // `
-    sql_lite := `
+	sql := `
         SELECT
             u.display_name AS "Name",
-            COUNT(CASE WHEN q.created_at >= strftime('%s', 'now', '-1 day') THEN q.id END) AS "Daily",
-            COUNT(CASE WHEN q.created_at >= strftime('%s', 'now', '-7 days') THEN q.id END) AS "Weekly",
-            COUNT(CASE WHEN q.created_at >= strftime('%s', 'now', '-30 days') THEN q.id END) AS "Monthly",
-            COUNT(q.id) AS "Total (Till Now)"
+            COUNT(q.id) FILTER (WHERE q.created_at >= NOW() - INTERVAL '1 day') AS "Daily",
+            COUNT(q.id) FILTER (WHERE q.created_at >= NOW() - INTERVAL '7 days') AS "Weekly",
+            COUNT(q.id) FILTER (WHERE q.created_at >= NOW() - INTERVAL '30 days') AS "Monthly",
+            COUNT(q.id) AS "Total"
         FROM "user" u
         JOIN question q ON u.id = q.user_id
         GROUP BY u.id, u.display_name
         ORDER BY "Monthly" DESC
         LIMIT 20;
-`
- 
-
+   `
 	// Execute raw SQL and map results to the 'res' slice
-	err = ar.data.DB.Context(ctx).SQL(sql_lite).Find(&res)
-    // --- DEBUG PRINT START ---
-    fmt.Printf("DEBUG: Found %d users in DB\n", len(res))
-    for i, user := range res {
-        fmt.Printf("User[%d]: %+v\n", i, user)
-    }
-    // --- DEBUG PRINT END ---
+	err = ar.data.DB.Context(ctx).SQL(sql).Find(&res)
+	// --- DEBUG PRINT START ---
+	fmt.Printf("DEBUG: Found %d users in DB\n", len(res))
+	for i, user := range res {
+		fmt.Printf("User[%d]: %+v\n", i, user)
+	}
+	// --- DEBUG PRINT END ---
 	if err != nil {
 		return nil, errors.InternalServer(reason.DatabaseError).WithError(err).WithStack()
 	}
@@ -129,91 +114,61 @@ func (ar *AdminReportRepo) GetTopResponder(ctx context.Context) (res []schema.To
 	// Prefix with schema.
 	res = make([]schema.TopResponderItem, 0)
 
-    // sql := `
-    //     SELECT
-    //         u.display_name AS "Name",
-    //         COUNT(a.id) FILTER (WHERE a.created_at >= NOW() - INTERVAL '1 day') AS "Daily",
-    //         COUNT(a.id) FILTER (WHERE a.created_at >= NOW() - INTERVAL '7 days') AS "Weekly",
-    //         COUNT(a.id) FILTER (WHERE a.created_at >= NOW() - INTERVAL '30 days') AS "Monthly",
-    //         COUNT(a.id) AS "Total (Till Now)"
-    //     FROM "user" u
-    //     JOIN "answer" a ON u.id = a.user_id
-    //     GROUP BY u.id, u.display_name
-    //     ORDER BY "Monthly" DESC
-    //     LIMIT 20;
-    // `
-
-    sql_lite := `
+	sql := `
         SELECT
-            u.display_name AS "username",
-            COUNT(CASE WHEN a.created_at >= strftime('%s', 'now', '-1 day') THEN a.id END) AS "daily",
-            COUNT(CASE WHEN a.created_at >= strftime('%s', 'now', '-7 days') THEN a.id END) AS "weekly",
-            COUNT(CASE WHEN a.created_at >= strftime('%s', 'now', '-30 days') THEN a.id END) AS "monthly",
-            COUNT(a.id) AS "total"
+            u.display_name AS "Name",
+            COUNT(a.id) FILTER (WHERE a.created_at >= NOW() - INTERVAL '1 day') AS "Daily",
+            COUNT(a.id) FILTER (WHERE a.created_at >= NOW() - INTERVAL '7 days') AS "Weekly",
+            COUNT(a.id) FILTER (WHERE a.created_at >= NOW() - INTERVAL '30 days') AS "Monthly",
+            COUNT(a.id) AS "Total"
         FROM "user" u
         JOIN "answer" a ON u.id = a.user_id
         GROUP BY u.id, u.display_name
-        ORDER BY "monthly" DESC
+        ORDER BY "Monthly" DESC
         LIMIT 20;
-
-`
+    `
 	// Execute raw SQL and map results to the 'res' slice
-	err = ar.data.DB.Context(ctx).SQL(sql_lite).Find(&res)
-    // --- DEBUG PRINT START ---
-    fmt.Printf("DEBUG: Found %d users in DB\n", len(res))
-    for i, user := range res {
-        fmt.Printf("User[%d]: %+v\n", i, user)
-    }
-    // --- DEBUG PRINT END ---
+	err = ar.data.DB.Context(ctx).SQL(sql).Find(&res)
+	// --- DEBUG PRINT START ---
+	fmt.Printf("DEBUG: Found %d users in DB\n", len(res))
+	for i, user := range res {
+		fmt.Printf("User[%d]: %+v\n", i, user)
+	}
+	// --- DEBUG PRINT END ---
 	if err != nil {
 		return nil, errors.InternalServer(reason.DatabaseError).WithError(err).WithStack()
 	}
 
 	return res, nil
 }
-
 
 // GetTopUsersAccepted fetches the top 20 users based on accepted answer counts in different time periods
 func (ar *AdminReportRepo) GetTopUsersAccepted(ctx context.Context) (res []schema.TopUsersAcceptedItem, err error) {
 	// Prefix with schema.
 	res = make([]schema.TopUsersAcceptedItem, 0)
 
-    // sql := `
-        // SELECT
-        //     u.display_name AS "Name",
-        //     COUNT(a.id) FILTER (WHERE q.created_at >= NOW() - INTERVAL '7 days') AS "Weekly Accepted",
-        //     COUNT(a.id) FILTER (WHERE q.created_at >= NOW() - INTERVAL '30 days') AS "Monthly Accepted",
-        //     COUNT(a.id) AS "Total Accepted (Till Now)"
-        // FROM "user" u
-        // JOIN "answer" a ON u.id = a.user_id
-        // JOIN "question" q ON a.id = q.accepted_answer_id
-        // GROUP BY u.id, u.display_name
-        // ORDER BY "Monthly Accepted" DESC
-        // LIMIT 20;
-    // `
-
-    sql_lite := `
+	sql := `
         SELECT
-            u.display_name AS Name,
-            COUNT(CASE WHEN q.created_at >= strftime('%s', 'now', '-7 days') THEN a.id END) AS "Weekly Accepted",
-            COUNT(CASE WHEN q.created_at >= strftime('%s', 'now', '-30 days') THEN a.id END) AS "Monthly Accepted",
-            COUNT(a.id) AS "Total Accepted (Till Now)"
+            u.display_name AS "Name",
+            COUNT(a.id) FILTER (WHERE q.created_at >= NOW() - INTERVAL '7 days') AS "Weekly",
+            COUNT(a.id) FILTER (WHERE q.created_at >= NOW() - INTERVAL '30 days') AS "Monthly",
+            COUNT(a.id) AS "Total"
         FROM "user" u
         JOIN "answer" a ON u.id = a.user_id
         JOIN "question" q ON a.id = q.accepted_answer_id
         GROUP BY u.id, u.display_name
-        ORDER BY "Monthly Accepted" DESC
+        ORDER BY "Monthly" DESC
         LIMIT 20;
 
-`
+    `
 	// Execute raw SQL and map results to the 'res' slice
-	err = ar.data.DB.Context(ctx).SQL(sql_lite).Find(&res)
-    // --- DEBUG PRINT START ---
-    fmt.Printf("DEBUG: Found %d users in DB\n", len(res))
-    for i, user := range res {
-        fmt.Printf("User[%d]: %+v\n", i, user)
-    }
-    // --- DEBUG PRINT END ---
+	err = ar.data.DB.Context(ctx).SQL(sql).Find(&res)
+	// --- DEBUG PRINT START ---
+	fmt.Printf("DEBUG: Found %d users in DB\n", len(res))
+	for i, user := range res {
+		fmt.Printf("User[%d]: %+v\n", i, user)
+	}
+	// --- DEBUG PRINT END ---
 	if err != nil {
 		return nil, errors.InternalServer(reason.DatabaseError).WithError(err).WithStack()
 	}
@@ -221,13 +176,11 @@ func (ar *AdminReportRepo) GetTopUsersAccepted(ctx context.Context) (res []schem
 	return res, nil
 }
 
-
-
 // GetTopTags fetches the top 20 tags based on question counts in different time periods
 func (ar *AdminReportRepo) GetTopTags(ctx context.Context) (res []schema.TopTagsItem, err error) {
 	// Prefix with schema.
 	res = make([]schema.TopTagsItem, 0)
-    sql_lite := `
+	sql := `
         SELECT
             t.display_name AS tag_name,
             COUNT(tr.object_id) AS question_count
@@ -238,17 +191,16 @@ func (ar *AdminReportRepo) GetTopTags(ctx context.Context) (res []schema.TopTags
 `
 
 	// Execute raw SQL and map results to the 'res' slice
-	err = ar.data.DB.Context(ctx).SQL(sql_lite).Find(&res)
-    // --- DEBUG PRINT START ---
-    fmt.Printf("DEBUG: Found %d tags in DB\n", len(res))
-    for i, tag := range res {
-        fmt.Printf("Tag[%d]: %+v\n", i, tag)
-    }
-    // --- DEBUG PRINT END ---
+	err = ar.data.DB.Context(ctx).SQL(sql).Find(&res)
+	// --- DEBUG PRINT START ---
+	fmt.Printf("DEBUG: Found %d tags in DB\n", len(res))
+	for i, tag := range res {
+		fmt.Printf("Tag[%d]: %+v\n", i, tag)
+	}
+	// --- DEBUG PRINT END ---
 	if err != nil {
 		return nil, errors.InternalServer(reason.DatabaseError).WithError(err).WithStack()
 	}
 
 	return res, nil
 }
-

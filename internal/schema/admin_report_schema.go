@@ -19,45 +19,45 @@ type GetHotQuestionsRes struct {
 }
 
 type TopUserItem struct {
-	Username  string `json:"username" xorm:"name"`
-	Daily int   `json:"daily" xorm:"daily"`
-	Weekly int   `json:"weekly" xorm:"weekly"`
-	Monthly int   `json:"monthly" xorm:"monthly"`
-	Total int   `json:"total" xorm:"total"`
+	Username string `json:"username" xorm:"name"`
+	Daily    int    `json:"daily" xorm:"daily"`
+	Weekly   int    `json:"weekly" xorm:"weekly"`
+	Monthly  int    `json:"monthly" xorm:"monthly"`
+	Total    int    `json:"total" xorm:"total"`
 }
 
 type GetTopUsersRes struct {
 	List []TopUserItem `json:"list"`
-}	
+}
 
 type TopResponderItem struct {
-	Username  string `json:"username" xorm:"name"`
-	Daily int   `json:"daily" xorm:"daily"`
-	Weekly int   `json:"weekly" xorm:"weekly"`
-	Monthly int   `json:"monthly" xorm:"monthly"`
-	Total int   `json:"total" xorm:"total"`
+	Username string `json:"username" xorm:"name"`
+	Daily    int    `json:"daily" xorm:"daily"`
+	Weekly   int    `json:"weekly" xorm:"weekly"`
+	Monthly  int    `json:"monthly" xorm:"monthly"`
+	Total    int    `json:"total" xorm:"total"`
 }
 
 type GetTopRespondersRes struct {
-	List []TopResponderItem `json:"list"`	
+	List []TopResponderItem `json:"list"`
 }
 
 type TopUsersAcceptedItem struct {
-	Username  string `json:"username" xorm:"name"`
-	Weekly int   `json:"weekly" xorm:"weekly"`
-	Monthly int   `json:"monthly" xorm:"monthly"`
-	Total int   `json:"total" xorm:"total"`
+	Username string `json:"username" xorm:"name"`
+	Weekly   int    `json:"weekly" xorm:"weekly"`
+	Monthly  int    `json:"monthly" xorm:"monthly"`
+	Total    int    `json:"total" xorm:"total"`
 }
 
 type GetTopUsersAccepted struct {
-	List []TopUsersAcceptedItem	 `json:"list"`	
-}	
+	List []TopUsersAcceptedItem `json:"list"`
+}
 
 type TopTagsItem struct {
-	TagName  string `json:"tag_name" xorm:"name"`
-	Count int   `json:"count" xorm:"count"`
+	TagName string `json:"tag_name" xorm:"tag_name"`
+	Count   int    `json:"question_count" xorm:"question_count"`
 }
 
 type GetTopTagsRes struct {
-	List []TopTagsItem `json:"list"`	
-}		
+	List []TopTagsItem `json:"list"`
+}

@@ -104,14 +104,20 @@ const TopRespondersTable = ({ data, isLoading }) => {
       <thead>
         <tr>
           <th>Username</th>
-          <th>Answers</th>
+          <th>Daily</th>
+          <th>Weekly</th>
+          <th>Monthly </th>
+          <th>Total</th>
         </tr>
       </thead>
       <tbody>
         {data.map((item) => (
           <tr key={item.username}>
             <td>{item.username}</td>
-            <td>{item.answer_count}</td>
+            <td>{item.daily}</td>
+            <td>{item.weekly}</td>
+            <td>{item.monthly}</td>
+            <td>{item.total}</td>
           </tr>
         ))}
       </tbody>
@@ -128,14 +134,18 @@ const TopUsersAcceptedTable = ({ data, isLoading }) => {
       <thead>
         <tr>
           <th>Username</th>
-          <th>Accepted Answers</th>
+          <th>Weekly</th>
+          <th>Monthly </th>
+          <th>Total</th>
         </tr>
       </thead>
       <tbody>
         {data.map((item) => (
           <tr key={item.username}>
             <td>{item.username}</td>
-            <td>{item.accepted_count}</td>
+            <td>{item.weekly}</td>
+            <td>{item.monthly}</td>
+            <td>{item.total}</td>
           </tr>
         ))}
       </tbody>
@@ -155,7 +165,7 @@ const TopTagsTable = ({ data, isLoading }) => {
           <th>Questions Count</th>
         </tr>
       </thead>
-      <tbody className="text-center">
+      <tbody className="text-left">
         {data.map((item) => (
           <tr key={item.tag_name}>
             <td>{item.tag_name}</td>
