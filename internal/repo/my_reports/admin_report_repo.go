@@ -2,7 +2,9 @@ package my_reports
 
 import (
 	"context"
+	"embed"
 	"fmt"
+	"path/filepath"
 
 	"github.com/apache/answer/internal/base/data"
 	"github.com/apache/answer/internal/base/reason"
@@ -23,6 +25,22 @@ func NewAdminReportRepo(data *data.Data) service_reports.AdminReportRepo {
 	return &AdminReportRepo{
 		data: data,
 	}
+}
+
+// 1. Declare the embedded filesystem
+// The path "my_queries/*.sql" must be relative to this file
+//
+//go:embed my_queries/*.sql
+var queryFS embed.FS
+
+// 2. Helper function to load your SQL from the embedded files
+func LoadQuery(name string) (string, error) {
+	// The file path inside the embed is "my_queries/" + name + ".sql"
+	data, err := queryFS.ReadFile(filepath.Join("my_queries", name+".sql"))
+	if err != nil {
+		return "", err
+	}
+	return string(data), nil
 }
 
 // GetStatistics fetches counts from different tables using XORM session context
@@ -55,18 +73,10 @@ func (ar *AdminReportRepo) GetHotQuestions(ctx context.Context) (res []schema.Ho
 	// Prefix with schema.
 	res = make([]schema.HotQuestionItem, 0)
 
-	sql := `
-        SELECT 
-            title, 
-            view_count, 
-            answer_count, 
-            vote_count, 
-            hot_score 
-        FROM question 
-        ORDER BY hot_score DESC 
-        LIMIT 5
-    `
-
+	sql, err := LoadQuery("HotQuestions")
+	if err != nil {
+		return nil, errors.InternalServer(reason.DatabaseError).WithError(err).WithStack()
+	}
 	// Execute raw SQL and map results to the 'res' slice
 	err = ar.data.DB.Context(ctx).SQL(sql).Find(&res)
 	if err != nil {
@@ -81,19 +91,10 @@ func (ar *AdminReportRepo) GetTopUsers(ctx context.Context) (res []schema.TopUse
 	// Prefix with schema.
 	res = make([]schema.TopUserItem, 0)
 
-	sql := `
-        SELECT
-            u.display_name AS "Name",
-            COUNT(q.id) FILTER (WHERE q.created_at >= NOW() - INTERVAL '1 day') AS "Daily",
-            COUNT(q.id) FILTER (WHERE q.created_at >= NOW() - INTERVAL '7 days') AS "Weekly",
-            COUNT(q.id) FILTER (WHERE q.created_at >= NOW() - INTERVAL '30 days') AS "Monthly",
-            COUNT(q.id) AS "Total"
-        FROM "user" u
-        JOIN question q ON u.id = q.user_id
-        GROUP BY u.id, u.display_name
-        ORDER BY "Monthly" DESC
-        LIMIT 20;
-   `
+	sql, err := LoadQuery("TopUsers")
+	if err != nil {
+		return nil, errors.InternalServer(reason.DatabaseError).WithError(err).WithStack()
+	}
 	// Execute raw SQL and map results to the 'res' slice
 	err = ar.data.DB.Context(ctx).SQL(sql).Find(&res)
 	// --- DEBUG PRINT START ---
@@ -113,20 +114,10 @@ func (ar *AdminReportRepo) GetTopUsers(ctx context.Context) (res []schema.TopUse
 func (ar *AdminReportRepo) GetTopResponder(ctx context.Context) (res []schema.TopResponderItem, err error) {
 	// Prefix with schema.
 	res = make([]schema.TopResponderItem, 0)
-
-	sql := `
-        SELECT
-            u.display_name AS "Name",
-            COUNT(a.id) FILTER (WHERE a.created_at >= NOW() - INTERVAL '1 day') AS "Daily",
-            COUNT(a.id) FILTER (WHERE a.created_at >= NOW() - INTERVAL '7 days') AS "Weekly",
-            COUNT(a.id) FILTER (WHERE a.created_at >= NOW() - INTERVAL '30 days') AS "Monthly",
-            COUNT(a.id) AS "Total"
-        FROM "user" u
-        JOIN "answer" a ON u.id = a.user_id
-        GROUP BY u.id, u.display_name
-        ORDER BY "Monthly" DESC
-        LIMIT 20;
-    `
+	sql, err := LoadQuery("TopResponder")
+	if err != nil {
+		return nil, errors.InternalServer(reason.DatabaseError).WithError(err).WithStack()
+	}
 	// Execute raw SQL and map results to the 'res' slice
 	err = ar.data.DB.Context(ctx).SQL(sql).Find(&res)
 	// --- DEBUG PRINT START ---
@@ -147,20 +138,10 @@ func (ar *AdminReportRepo) GetTopUsersAccepted(ctx context.Context) (res []schem
 	// Prefix with schema.
 	res = make([]schema.TopUsersAcceptedItem, 0)
 
-	sql := `
-        SELECT
-            u.display_name AS "Name",
-            COUNT(a.id) FILTER (WHERE q.created_at >= NOW() - INTERVAL '7 days') AS "Weekly",
-            COUNT(a.id) FILTER (WHERE q.created_at >= NOW() - INTERVAL '30 days') AS "Monthly",
-            COUNT(a.id) AS "Total"
-        FROM "user" u
-        JOIN "answer" a ON u.id = a.user_id
-        JOIN "question" q ON a.id = q.accepted_answer_id
-        GROUP BY u.id, u.display_name
-        ORDER BY "Monthly" DESC
-        LIMIT 20;
-
-    `
+	sql, err := LoadQuery("TopUsersAccepted")
+	if err != nil {
+		return nil, errors.InternalServer(reason.DatabaseError).WithError(err).WithStack()
+	}
 	// Execute raw SQL and map results to the 'res' slice
 	err = ar.data.DB.Context(ctx).SQL(sql).Find(&res)
 	// --- DEBUG PRINT START ---
@@ -180,15 +161,10 @@ func (ar *AdminReportRepo) GetTopUsersAccepted(ctx context.Context) (res []schem
 func (ar *AdminReportRepo) GetTopTags(ctx context.Context) (res []schema.TopTagsItem, err error) {
 	// Prefix with schema.
 	res = make([]schema.TopTagsItem, 0)
-	sql := `
-        SELECT
-            t.display_name AS tag_name,
-            COUNT(tr.object_id) AS question_count
-        FROM tag t
-        JOIN tag_rel tr ON t.id = tr.tag_id
-        GROUP BY t.id, t.display_name
-        ORDER BY question_count DESC;
-`
+	sql, err := LoadQuery("TopTags")
+	if err != nil {
+		return nil, errors.InternalServer(reason.DatabaseError).WithError(err).WithStack()
+	}
 
 	// Execute raw SQL and map results to the 'res' slice
 	err = ar.data.DB.Context(ctx).SQL(sql).Find(&res)
